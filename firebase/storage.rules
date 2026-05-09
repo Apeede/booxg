@@ -1,0 +1,53 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    // Profile photos
+    match /users/{userId}/profile/{allPaths=**} {
+      allow read: if true;
+      allow create, update: if isOwner(userId) && request.resource.size < 5 * 1024 * 1024 && request.resource.contentType.matches('image/.*');
+      allow delete: if isOwner(userId);
+    }
+
+    // Book covers and images
+    match /books/{listingId}/{allPaths=**} {
+      allow read: if true;
+      allow create: if isAuthenticated() && request.resource.size < 10 * 1024 * 1024 && request.resource.contentType.matches('image/.*');
+      allow update, delete: if isOwner(resource.metadata.userId);
+    }
+
+    // Book listing images
+    match /listings/{listingId}/{allPaths=**} {
+      allow read: if true;
+      allow create: if isAuthenticated() && request.resource.size < 10 * 1024 * 1024 && request.resource.contentType.matches('image/.*');
+      allow update, delete: if isOwner(resource.metadata.userId);
+    }
+
+    // Chat images
+    match /chats/{chatId}/{allPaths=**} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && request.resource.size < 5 * 1024 * 1024 && request.resource.contentType.matches('image/.*');
+      allow delete: if isAuthenticated();
+    }
+
+    // Club assets
+    match /clubs/{clubId}/{allPaths=**} {
+      allow read: if true;
+      allow create: if isAuthenticated() && request.resource.size < 5 * 1024 * 1024;
+      allow delete: if isAuthenticated();
+    }
+
+    // Deny all other access
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

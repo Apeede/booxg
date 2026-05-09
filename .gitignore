@@ -1,0 +1,118 @@
+# Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+*.iml
+*.lock
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*.swn
+.DS_Store
+*.ipr
+*.iws
+*.iml
+*.sublime-workspace
+*.sublime-project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may want to be in version control, so this line is commented out.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+
+# Web related
+lib/generated_plugin_registrant.dart
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# iOS/macOS
+ios/**/*.mode1v3
+ios/**/*.mode2v3
+ios/**/*.moved-aside
+ios/**/*.pbxuser
+ios/**/*.perspectivev3
+ios/**/*.xcbkptlist
+ios/**/.sconsign.dblite
+ios/**/.tags*
+ios/**/.vagrant/
+ios/**/DerivedData/
+ios/**/Icon?
+ios/**/Pods/
+ios/**/.symlinks/
+ios/**/.vagrant
+ios/**/Flutter/Flutter.framework
+ios/**/Flutter/Flutter.podspec
+ios/**/Flutter/Generated.xcconfig
+ios/**/Flutter/ephemeral/
+ios/**/Flutter/app.flx
+ios/**/Flutter/app.zip
+ios/**/Flutter/flutter_assets/
+ios/**/Flutter/flutter_export_environment.sh
+ios/**/ServiceDefinitions.json
+ios/**/Runner/GeneratedPluginRegistrant.*
+
+# macOS
+macos/Flutter/GeneratedPluginRegistrant.swift
+macos/Flutter/ephemeral/
+
+# Android
+android/.gradle
+android/captures/
+android/gradlew
+android/gradlew.bat
+android/local.properties
+android/**/GeneratedPluginRegistrant.java
+android/key.properties
+
+# Firebase
+google-services.json
+GoogleService-Info.plist
+.env
+.env.local
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated files
+.g.dart
+.freezed.dart
+.config.dart
+
+# Testing
+coverage/
+.coverage
+
+# Local
+local.properties
